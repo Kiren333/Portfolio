@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiran Kumari — Product &amp; Data</title>
+<meta name="claude:search" content="An interactive personal portfolio for an aspiring product manager with a data analysis and climate science background. Visitors switch between a data lens and a product lens that rewrites the page, drag sticky notes on a career roadmap, and pick the role they are hiring for to see matching skills and evidence. Bold cobalt hero with white type and yellow sticky notes, white sections below. Also known as a personal homepage, CV site or resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--co:light-dark(#2b50e8,#1e38b4);--ink:light-dark(#14183a,#eef1ff);--paper:light-dark(#ffffff,#0c0f2c);--soft:light-dark(#eef3ff,#141a44);--mut:light-dark(#575d82,#a8aed4);--line:light-dark(#dfe5f5,#262d63);--sun:#ffd93d;--sky:#b4cfff;--org:#ff8a3d;--mark:light-dark(#2b50e8,#94abff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.06;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px;max-width:18ch}
+.sub{color:var(--mut);font-size:19px;max-width:56ch;margin:0 0 44px}
+a{color:inherit}:focus-visible{outline:3px solid var(--org);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+section{padding:clamp(72px,10vw,128px) 0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+.swap{transition:opacity .25s}.swap.out{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--sun);z-index:20}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--co) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+nav b{font-weight:900;font-size:19px;letter-spacing:-.02em}
+nav div{display:flex;gap:2px;overflow-x:auto}
+nav div a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15.5px;flex:none;color:#e3e9ff}
+nav div a:hover,nav div a.on{background:#ffffff22;color:#fff}
+header{background:var(--co);color:#fff;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),#ffffff1f,transparent 60%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(#ffffff2a 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(36px,6vw,80px) 0 clamp(72px,9vw,120px)}
+.lens{display:inline-flex;background:#ffffff1f;border-radius:999px;padding:4px;margin-bottom:28px;position:relative}
+.lens button{all:unset;cursor:pointer;position:relative;z-index:1;padding:10px 18px;min-height:24px;border-radius:999px;font-weight:600;font-size:15px;color:#e3e9ff;transition:color .25s}
+.lens button[aria-pressed=true]{color:#14183a}
+.lens i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--sun);transition:transform .35s cubic-bezier(.3,1.4,.5,1),width .35s}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:900}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w span{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.2,1) both}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero p{font-size:clamp(18px,1.6vw,20px);color:#dfe6ff;max-width:46ch;margin:26px 0 34px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--sun);color:#14183a;box-shadow:0 6px 0 #c9a400}
+.btn.y:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a400}
+.btn.g{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.board{background:var(--paper);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 30px 80px #0a144d66;transform:rotate(1.2deg);position:relative}
+.bt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bt b{font-size:17px}.bt span{font-size:13.5px;color:var(--mut)}
+.bt button{all:unset;cursor:pointer;font-size:13.5px;color:var(--mark);font-weight:600;padding:6px 4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:360px}
+.col{border-radius:14px;background:var(--soft);padding:10px;transition:background .2s}
+.col.over{background:light-dark(#dfe8ff,#1e2660)}
+.col h3{font-size:14px;font-weight:700;color:var(--mut);margin:2px 2px 10px;letter-spacing:0;display:flex;gap:7px;align-items:center}
+.col h3 i{width:9px;height:9px;border-radius:50%}
+.note{border-radius:6px;padding:11px 11px 12px;margin-bottom:9px;color:#14183a;font-size:14px;line-height:1.3;box-shadow:0 1px 0 #0000001a,0 8px 16px #14183a1f;cursor:grab;touch-action:none;user-select:none;transform:rotate(var(--r));transition:transform .2s,box-shadow .2s;animation:drop .6s cubic-bezier(.2,.9,.3,1.25) both}
+.note:hover{transform:rotate(0) scale(1.03);box-shadow:0 2px 0 #0000001a,0 14px 26px #14183a33}
+.note.drag{cursor:grabbing;position:fixed;z-index:50;pointer-events:none;transform:rotate(4deg) scale(1.06);box-shadow:0 30px 50px #14183a55;animation:none}
+.note b{display:block;font-size:15px;margin-bottom:3px}
+.note small{display:block;opacity:.65;margin-top:5px;font-size:12px}
+.nb{background:var(--sky)}.ny{background:var(--sun)}.no{background:#fff;border:2px dashed var(--org)}.no b{color:#d1541a}
+@keyframes drop{from{opacity:0;transform:translateY(-18px) rotate(var(--r))}}
+.hint{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+@media(max-width:560px){.cols{grid-template-columns:1fr;min-height:0}.board{transform:none}}
+</style>
+<div id="bar"></div>
+<div class="top"><div class="wrap"><nav>
+  <b>Kiran Kumari</b>
+  <div id="nav"><a href="#lenswork">Experience</a><a href="#fit">Role fit</a><a href="#product">Why product</a><a href="#research">Research</a><a href="#contact">Contact</a></div>
+</nav></div></div>
+<header id="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="lens" role="group" aria-label="Choose how to read this portfolio">
+          <i id="pill"></i>
+          <button id="lp" aria-pressed="true">Product lens</button>
+          <button id="ld" aria-pressed="false">Data lens</button>
+        </div>
+        <h1 id="h1">What makes a product worth coming back to?</h1>
+        <p class="swap" id="lead"></p>
+        <div class="btns">
+          <a class="btn y" href="#fit">Check my fit for your role</a>
+          <a class="btn g" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div>
+        <div class="board">
+          <div class="bt"><b>My roadmap</b><span>Pune, India</span><button id="reset">Reset board</button></div>
+          <div class="cols" id="cols"></div>
+        </div>
+        <div class="hint" style="color:#dbe3ff">Drag the notes around. It's a real board.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
+.nums div{padding:34px 20px 30px 0}
+.nums strong{display:block;font-size:clamp(46px,6vw,76px);font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--mark)}
+.nums span{display:block;color:var(--mut);margin-top:8px;font-size:15.5px;max-width:20ch}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="wrap"><div class="nums" id="nums"></div></div>
+
+<style>
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+#fill{position:absolute;left:7px;top:8px;width:3px;height:0;background:var(--co);border-radius:3px}
+.job{position:relative;padding:0 0 46px}
+.job::before{content:"";position:absolute;left:-34px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--paper);border:3px solid var(--co)}
+.job.now::before{background:var(--sun);border-color:var(--ink)}
+.jh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.jh h3{font-size:clamp(22px,2.4vw,28px)}
+.when{color:var(--mut);font-size:15.5px}
+.org{font-weight:600;color:var(--mark);margin:4px 0 12px}
+.job p{margin:0;max-width:66ch;font-size:17.5px}
+.lab{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 9px;margin-bottom:8px}
+.lab.p{background:var(--sun);color:#14183a}.lab.d{background:var(--sky);color:#14183a}
+</style>
+<section id="lenswork">
+  <div class="wrap">
+    <h2>Experience, read two ways</h2>
+    <p class="sub">Flip the lens at the top of the page. The data lens shows what I did. The product lens shows the product skill behind it.</p>
+    <div class="tl"><div id="fill"></div><div id="jobs"></div></div>
+  </div>
+</section>
+
+<style>
+#fit{background:var(--soft)}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.roles button{all:unset;cursor:pointer;padding:12px 20px;border-radius:999px;font-weight:600;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);transition:all .2s}
+.roles button:hover{box-shadow:inset 0 0 0 2px var(--co)}
+.roles button[aria-pressed=true]{background:var(--co);color:#fff;box-shadow:none}
+.fitbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);background:var(--paper);border-radius:24px;padding:clamp(22px,4vw,44px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14.5px;padding:7px 13px;border-radius:999px;background:var(--soft);color:var(--mut);transition:all .3s}
+.chip.hit{background:var(--co);color:#fff;transform:scale(1.04)}
+.chip.lrn.hit{background:var(--sun);color:#14183a}
+.meter{margin:22px 0 6px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--co);border-radius:9px;transition:width .6s cubic-bezier(.2,.9,.2,1)}
+.mt{font-size:15px;color:var(--mut)}
+.ev h3{font-size:22px;margin-bottom:14px}
+.ev ul{margin:0;padding:0;list-style:none}
+.ev li{padding:14px 0 14px 30px;border-top:1px solid var(--line);position:relative}
+.ev li::before{content:"";position:absolute;left:0;top:20px;width:14px;height:14px;border-radius:4px;background:var(--sun)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.fitbox{grid-template-columns:1fr}}
+</style>
+<section id="fit">
+  <div class="wrap">
+    <h2>Hiring? See how I fit your role</h2>
+    <p class="sub">Pick the role you're hiring for. I'll highlight the skills that apply and the experience that backs them up.</p>
+    <div class="roles" id="roles"></div>
+    <div class="fitbox">
+      <div>
+        <div class="chips" id="skills"></div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="mt" id="mt"></div>
+        <div class="legend"><span><i style="background:var(--co)"></i>Skill I use at work</span><span><i style="background:var(--sun)"></i>Skill I'm building</span></div>
+      </div>
+      <div class="ev swap" id="ev"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:start}
+.quote{font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin:0 0 22px}
+.pm p{margin:0 0 18px;max-width:54ch}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:16px;margin-bottom:10px;background:var(--soft);cursor:pointer;transition:background .2s,transform .2s}
+.steps li:hover{transform:translateX(6px)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--paper);font-weight:900;font-size:22px;color:var(--mut)}
+.steps li.on{background:var(--co);color:#fff}.steps li.on::before{background:var(--sun);color:#14183a}
+.steps li b{display:block;font-size:18px}.steps li span{font-size:15px;opacity:.75}
+.fine{font-size:14px;color:var(--mut);margin-top:12px}
+@media(max-width:860px){.pm{grid-template-columns:1fr}}
+</style>
+<section id="product">
+  <div class="wrap">
+    <div class="pm">
+      <div>
+        <h2>Why I'm moving into product</h2>
+        <p class="quote">Everyone is building with AI. Not every product is worth using.</p>
+        <p>Wondering what separates the products people keep from the ones they drop is what pulled me towards product management.</p>
+        <p>I'm learning it from the ground up, one day at a time: fundamentals, then product thinking, then learning by doing, working towards building something that solves a real problem. I share the journey on LinkedIn to stay accountable and to learn from people already doing the job.</p>
+      </div>
+      <div>
+        <ol class="steps" id="steps"></ol>
+        <p class="fine">Tap a step to mark my progress. Highlighted steps are the ones I'm on now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#research{background:var(--ink);color:var(--paper)}
+#research .sub{color:light-dark(#b8bee0,#4a5080)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rc{border-radius:20px;padding:26px;background:light-dark(#1f2550,#e4e8fb);transition:transform .25s,background .25s}
+.rc:hover{transform:translateY(-6px);background:light-dark(#283070,#d7ddfa)}
+.rc .k{font-size:14.5px;color:var(--sun);font-weight:600;margin-bottom:10px}
+:root[data-theme=dark] .rc .k,.rc .k{color:light-dark(#ffd93d,#2b50e8)}
+.rc h3{font-size:23px;margin-bottom:10px}
+.rc p{margin:0;opacity:.8;font-size:16px}
+.pubs{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pub{display:block;text-decoration:none;border-radius:20px;padding:26px;box-shadow:inset 0 0 0 2px light-dark(#ffffff30,#14183a30);transition:box-shadow .2s}
+.pub:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+.pub .j{font-weight:700;color:var(--sun);margin-bottom:8px;font-size:15px}
+:root .pub .j{color:light-dark(#ffd93d,#2b50e8)}
+.pub h4{font-size:19px;line-height:1.3;margin-bottom:10px}
+.pub p{margin:0;opacity:.75;font-size:15.5px}
+.pub u{display:inline-block;margin-top:14px;font-weight:600;text-underline-offset:4px}
+@media(max-width:860px){.res,.pubs{grid-template-columns:1fr}}
+</style>
+<section id="research">
+  <div class="wrap">
+    <h2>The research behind the thinking</h2>
+    <p class="sub">Two years of climate research taught me to work with uncertainty, messy inputs and people who need a clear answer.</p>
+    <div class="res" id="projects"></div>
+    <div class="pubs" id="pubs"></div>
+  </div>
+</section>
+
+<style>
+.cred{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.cred h3{font-size:20px;margin-bottom:12px}
+.cred ul{list-style:none;padding:0;margin:0}
+.cred li{padding:14px 0;border-top:1px solid var(--line);font-weight:600}
+.cred li span{display:block;color:var(--mut);font-weight:400;font-size:15px}
+@media(max-width:760px){.cred{grid-template-columns:1fr}}
+</style>
+<section style="padding-bottom:0">
+  <div class="wrap cred">
+    <div><h3>Certifications</h3><ul id="certs"></ul></div>
+    <div><h3>Education</h3><ul><li>M.Tech, Savitribai Phule Pune University<span>Thesis research at the Indian Institute of Tropical Meteorology, Pune</span></li></ul></div>
+  </div>
+</section>
+
+<style>
+#contact .card{background:var(--co);color:#fff;border-radius:32px;padding:clamp(32px,6vw,80px);position:relative;overflow:hidden}
+#contact .card::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:40px;background:var(--sun);transform:rotate(14deg);opacity:.95}
+#contact h2{font-size:clamp(38px,6vw,72px);max-width:12ch;position:relative;z-index:1}
+#contact p{font-size:19px;color:#dfe6ff;max-width:46ch;margin:16px 0 32px;position:relative;z-index:1}
+#contact .btns{position:relative;z-index:1}
+#copied{font-size:15px;color:#fff;margin-top:14px;min-height:24px;position:relative;z-index:1}
+footer{padding:30px 0 40px;color:var(--mut);font-size:14.5px}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <div class="card">
+      <h2>Your next roadmap card?</h2>
+      <p>Hiring for a product or data role, or a product manager happy to share what helped you start? I'd love to talk.</p>
+      <div class="btns">
+        <a class="btn y" href="https://www.linkedin.com/in/kiren-kumarri444/">Message me on LinkedIn</a>
+        <button class="btn g" id="copy">Copy profile link</button>
+      </div>
+      <div id="copied" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Kiran Kumari. linkedin.com/in/kiren-kumarri444</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let lens='p';
+
+/* headline word reveal */
+const words=$('h1').textContent.split(' ');
+$('h1').innerHTML=words.map((w,i)=>`<span class="w"><span style="animation-delay:${.1+i*.07}s">${w}</span></span>`).join(' ');
+
+const lead={p:"I spent two years turning huge, messy climate data into answers people could act on. Now I'm asking product questions: who the users are, which problems are worth solving, and why people choose one product over another.",
+ d:"Data analyst and climate researcher. I build Python pipelines with Xarray and Pandas to combine CMIP6 ensembles, reanalysis, radar and satellite data, and explain what they mean to non-technical teams."};
+
+/* roadmap board with drag */
+const init=[
+ ["done",[["Research intern","Precipitation isotopes","IITM, 2025","nb","-1.5deg"],["M.Tech thesis","96 storms tracked","IITM, 2025–26","nb","1deg"],["Romulan AI","Weather data pipelines","Startup, 2026","nb","-.8deg"]]],
+ ["now",[["TERI","Climate model ensembles","Since Aug 2026","ny","1.2deg"],["Learning product","Users, problems, metrics","Daily, in public","ny","-1deg"]]],
+ ["next",[["A product role","AI or data products","Your team?","no","0deg"]]]
+];
+const heads={done:["Done","#b4cfff"],now:["Now","#ffd93d"],next:["Next","#ff8a3d"]};
+let state;
+function drawBoard(){
+ $('cols').innerHTML=state.map(([k,ns],ci)=>`<div class="col" data-k="${k}"><h3><i style="background:${heads[k][1]}"></i>${heads[k][0]}</h3>${ns.map((n,i)=>`<div class="note ${n[3]}" tabindex="0" data-c="${ci}" data-i="${i}" style="--r:${n[4]};animation-delay:${.5+ci*.2+i*.08}s"><b>${n[0]}</b>${n[1]}<small>${n[2]}</small></div>`).join('')}</div>`).join('');
+}
+function resetBoard(){state=JSON.parse(JSON.stringify(init));drawBoard()}
+resetBoard();
+$('reset').addEventListener('click',resetBoard);
+let drag=null;
+$('cols').addEventListener('pointerdown',e=>{
+ const n=e.target.closest('.note');if(!n)return;
+ const r=n.getBoundingClientRect();
+ drag={n,c:+n.dataset.c,i:+n.dataset.i,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width};
+ n.classList.add('drag');n.style.width=r.width+'px';n.style.left=r.left+'px';n.style.top=r.top+'px';
+ n.setPointerCapture?.(e.pointerId);
+});
+window.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ drag.n.style.left=(e.clientX-drag.dx)+'px';drag.n.style.top=(e.clientY-drag.dy)+'px';
+ document.querySelectorAll('.col').forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('over',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)});
+});
+window.addEventListener('pointerup',e=>{
+ if(!drag)return;
+ const over=[...document.querySelectorAll('.col')].findIndex(c=>c.classList.contains('over'));
+ if(over>-1){const [it]=state[drag.c][1].splice(drag.i,1);state[over][1].push(it)}
+ drag=null;drawBoard();
+});
+
+/* count-up numbers */
+const nums=[[96,"storm systems tracked in my M.Tech thesis"],[2,"research papers published in 2026"],[4,"research and industry roles since 2025"],[3,"Anthropic Claude Academy certifications"]];
+$('nums').innerHTML=nums.map(n=>`<div><strong data-n="${n[0]}">0</strong><span>${n[1]}</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,end=+el.dataset.n,t0=performance.now();
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=t=>{const k=reduce?1:Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+
+/* experience, two lenses */
+const jobs=[
+ {t:"Research Associate",o:"TERI – The Energy and Resources Institute",w:"Aug 2026 – present, New Delhi",now:1,
+  d:"Analysing large CMIP6 multi-model ensemble datasets to assess how solar radiation modification scenarios could affect regional climate, with a focus on rainfall over the UK.",
+  p:"Working on a question with no single right answer: comparing many models, being honest about uncertainty, and turning it into evidence that people making decisions can use."},
+ {t:"Atmospheric Science Associate",o:"Romulan AI",w:"Jun – Jul 2026, remote",
+  d:"Built Python pipelines for large atmospheric datasets, developed modelling workflows and weather diagnostics on Linux, and ran technical training.",
+  p:"Worked inside a startup building weather tools, as the bridge between science and engineering: translating domain needs into workflows and helping teammates get up to speed."},
+ {t:"M.Tech Project Student",o:"Indian Institute of Tropical Meteorology",w:"Jul 2025 – Apr 2026, Pune",
+  d:"Studied how soil moisture affects the life cycle and radiative effects of monsoon storm systems, combining Doppler radar, ERA5, IMD rainfall and satellite data with PyFLEXTRKR tracking.",
+  p:"Owned a 10-month project end to end: framed the question, chose and combined messy data sources, built the tooling, and reported findings to senior scientists."},
+ {t:"Research Intern",o:"Indian Institute of Tropical Meteorology",w:"Apr 2025, Pune",
+  d:"Analysed what drives precipitation isotope variability over the Bay of Bengal using satellite and reanalysis data, time-series analysis, PCA and regression.",
+  p:"Learned to find the few drivers that matter among dozens of variables. It's the same instinct as finding the one metric that tells you whether a product works."}
+];
+function drawJobs(){$('jobs').innerHTML=jobs.map(j=>`<div class="job ${j.now?'now':''}"><div class="jh"><h3>${j.t}</h3><span class="when">${j.w}</span></div><div class="org">${j.o}</div><span class="lab ${lens}">${lens==='p'?'Product skill':'What I did'}</span><p class="swap">${lens==='p'?j.p:j.d}</p></div>`).join('')}
+
+function setLens(l){
+ lens=l;$('lp').setAttribute('aria-pressed',l==='p');$('ld').setAttribute('aria-pressed',l==='d');
+ const b=$(l==='p'?'lp':'ld');$('pill').style.width=b.offsetWidth+'px';$('pill').style.transform=`translateX(${b.offsetLeft-4}px)`;
+ const swaps=[$('lead'),...document.querySelectorAll('#jobs .swap')];
+ swaps.forEach(s=>s.classList.add('out'));
+ setTimeout(()=>{$('lead').textContent=lead[l];drawJobs();$('lead').classList.remove('out')},200);
+}
+$('lp').addEventListener('click',()=>setLens('p'));$('ld').addEventListener('click',()=>setLens('d'));
+$('lead').textContent=lead.p;drawJobs();
+requestAnimationFrame(()=>setLens('p'));
+addEventListener('resize',()=>setLens(lens));
+
+/* role fit */
+const skills=[["Python",0],["SQL",1],["Power BI",1],["Statistics",0],["EDA",0],["Data visualisation",0],["Xarray / Pandas",0],["Stakeholder communication",0],["Cross-functional work",0],["Problem framing",0],["User research",1],["Competitive analysis",1],["Prioritisation",1],["Product metrics",1],["AI fluency",0],["Climate data",0]];
+const roles=[
+ {n:"Associate Product Manager",s:["Problem framing","User research","Competitive analysis","Prioritisation","Product metrics","Stakeholder communication","Cross-functional work","AI fluency","Data visualisation","SQL"],
+  e:["Explained technical results to non-technical teams across research and startup settings","Worked as the bridge between science and engineering at Romulan AI","Owned a 10-month research project from question to findings","Learning product management daily, in public"]},
+ {n:"Product Analyst",s:["Python","SQL","Power BI","Statistics","EDA","Data visualisation","Product metrics","Problem framing","Stakeholder communication","Xarray / Pandas"],
+  e:["Two years of Python analysis on large, messy, multi-source datasets","Statistical methods in daily use: PCA, regression, time-series analysis","Turns findings into clear charts and explanations for non-specialists","Building SQL and Power BI skills right now"]},
+ {n:"Data Analyst",s:["Python","SQL","Power BI","Statistics","EDA","Data visualisation","Xarray / Pandas","Stakeholder communication","Problem framing"],
+  e:["Built data pipelines combining radar, satellite, reanalysis and gridded data","Analyses CMIP6 multi-model ensembles at TERI","Two peer-reviewed publications in 2026","Comfortable in Linux scientific computing environments"]},
+ {n:"AI or climate tech product",s:["Climate data","AI fluency","Problem framing","Cross-functional work","Stakeholder communication","Python","User research","Product metrics","Data visualisation"],
+  e:["Deep domain knowledge of weather and climate data","Worked at an AI weather startup on modelling and diagnostics","Three Anthropic Claude Academy certifications","Researching geoengineering impacts at TERI"]}
+];
+$('roles').innerHTML=roles.map((r,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${r.n}</button>`).join('');
+$('skills').innerHTML=skills.map(s=>`<span class="chip ${s[1]?'lrn':''}">${s[0]}</span>`).join('');
+function setRole(i){
+ const r=roles[i];
+ document.querySelectorAll('#roles button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ const chips=[...document.querySelectorAll('#skills .chip')];
+ let use=0,build=0;
+ chips.forEach((c,k)=>{const hit=r.s.includes(skills[k][0]);c.classList.toggle('hit',hit);if(hit)skills[k][1]?build++:use++});
+ $('meter').style.width=Math.round(use/r.s.length*100)+'%';
+ $('mt').textContent=`${use} of ${r.s.length} key skills I already use at work, ${build} I'm actively building`;
+ $('ev').classList.add('out');
+ setTimeout(()=>{$('ev').innerHTML=`<h3>Evidence for ${r.n.toLowerCase().replace('ai ','AI ')}</h3><ul>${r.e.map(x=>`<li>${x}</li>`).join('')}</ul>`;$('ev').classList.remove('out')},180);
+}
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRole(+b.dataset.i)});
+setRole(0);
+
+/* learning steps */
+const steps=[["Understanding users","Who they are and what they need"],["Framing the problem","Which problems are worth solving"],["Competitive analysis","Why people choose one product over another"],["Prioritisation","Deciding what to build first"],["Product metrics","Knowing whether it worked"]];
+let on=[1,1,0,0,0];
+function drawSteps(){$('steps').innerHTML=steps.map((s,i)=>`<li class="${on[i]?'on':''}" tabindex="0" data-i="${i}"><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('')}
+drawSteps();
+const tog=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;on=on.map((_,k)=>k<=i?1:0);drawSteps()};
+$('steps').addEventListener('click',tog);$('steps').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
+
+/* research + pubs */
+const projects=[
+ {k:"TERI, 2026 onwards",t:"Geoengineering and regional rainfall",d:"Comparing CMIP6 ensemble members under solar radiation modification scenarios to see what they could mean for regional rainfall."},
+ {k:"M.Tech thesis, IITM",t:"Soil moisture and monsoon storms",d:"Tracked 96 storm systems to learn how land–atmosphere coupling affects when they form, how long they last and how they change cloud radiation."},
+ {k:"Internship, IITM",t:"Bay of Bengal rain isotopes",d:"Found the main drivers of regional convection by combining satellite and reanalysis variables with PCA and regression."}
+];
+$('projects').innerHTML=projects.map(p=>`<div class="rc"><div class="k">${p.k}</div><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
+const pubs=[
+ {t:"A Monsoon-Season Precipitation δ¹⁸O Isoscape for India: Insights Into Moisture Recycling and Atmospheric Transport",j:"Hydrological Processes, 2026",d:"Shows that moisture recycling and transport, not rainfall amount alone, explain the isotope pattern in India's monsoon rain.",u:"https://lnkd.in/gQUg6e4e"},
+ {t:"Atom to Atmosphere: Tracing Processes at the Atomic Scale",j:"Resonance, October 2026",d:"An introduction to isotope meteorology for students and early-career researchers, with a case study from central India.",u:"https://lnkd.in/gHVSUSnK"}
+];
+$('pubs').innerHTML=pubs.map(p=>`<a class="pub" href="${p.u}"><div class="j">${p.j}</div><h4>${p.t}</h4><p>${p.d}</p><u>Read the paper</u></a>`).join('');
+
+const certs=[["Claude Code 101","Anthropic Claude Academy"],["AI Fluency: Framework and foundations","Anthropic Claude Academy"],["AI capabilities and limitations","Anthropic Claude Academy"]];
+$('certs').innerHTML=certs.map(c=>`<li>${c[0]}<span>${c[1]}</span></li>`).join('');
+
+/* copy link */
+$('copy').addEventListener('click',async()=>{const u='https://www.linkedin.com/in/kiren-kumarri444/';try{await navigator.clipboard.writeText(u);$('copied').textContent='Link copied.'}catch(e){$('copied').textContent=u}});
+
+/* scroll progress, spotlight, timeline fill, active nav */
+const hero=$('hero'),tl=document.querySelector('.tl');
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+const secs=['lenswork','fit','product','research','contact'].map($);
+function onScroll(){
+ const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ const r=tl.getBoundingClientRect();const k=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));$('fill').style.height=(k*(r.height-16))+'px';
+ let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
